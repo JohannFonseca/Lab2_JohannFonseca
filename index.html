@@ -1,19 +1,24 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <!-- Titulo de la pestaña del navegador -->
   <title>UCR - Paneles</title>
+
   <!-- Enlace al archivo de estilos CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <!-- ============================================
-       PANEL AZUL - Directorio de ubicaciones UCR
-       ============================================ -->
+  <div class="contenedor-carteles">
+
+  <!-- Panel azul -->
   <section class="panel-azul">
+
     <!-- Contenedor principal del directorio -->
     <div class="directorio">
 
@@ -44,30 +49,23 @@
       </div>
 
     </div>
+
     <!-- Pie del panel azul con forma de medio circulo blanco -->
     <div class="ucr-footer-azul">UCR</div>
   </section>
 
-  <!-- ============================================
-       DIVISOR - Linea que separa los dos paneles
-       ============================================ -->
-  <div class="divisor"></div>
-
-  <!-- ============================================
-       PANEL AMARILLO - Campaña "La Sede te Acompaña"
-       ============================================ -->
+  <!-- Panel amarillo -->
   <section class="panel-amarillo">
 
     <!-- Titulo principal con cajas de colores y animacion de rebote -->
     <div class="titulo-amarillo">
-      <!-- Primera linea del titulo: ¡LA SEDE -->
       <div class="titulo-linea">
-        <span class="t-signo">¡</span><span class="t1">LA SEDE</span>
+        <span class="t-signo">¡</span>
+        <div class="caja-titulo teal"><span>LA SEDE</span></div>
+        <span class="t-signo">!</span>
       </div>
-      <!-- Segunda linea del titulo: TE ACOMPAÑA! -->
       <div class="titulo-linea">
-        <span class="t2">TE</span>
-        <span class="t3">ACOMPAÑA</span><span class="t-excl">!</span>
+        <div class="caja-titulo purple"><span>TE ACOMPAÑA</span></div>
       </div>
     </div>
 
@@ -92,5 +90,9 @@
     </div>
   </section>
 
+  </div> <!-- fin contenedor-carteles -->
+
+
 </body>
+
 </html>

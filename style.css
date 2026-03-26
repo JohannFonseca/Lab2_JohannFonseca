@@ -6,6 +6,19 @@
 }
 body {
   font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  padding: 30px;
+}
+
+/* Contenedor de carteles lado a lado */
+.contenedor-carteles {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  align-items: stretch;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
 }
 
 /* Panel azul */
@@ -13,10 +26,14 @@ body {
   background: #1a3a6b;
   color: #fff;
   padding: 40px 30px 20px;
-  min-height: 50vh;
+  flex: 1;
+  min-width: 350px;
+  max-width: 550px;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
 }
 
 /* Directorio */
@@ -81,10 +98,9 @@ body {
   max-width: 350px;
 }
 
-/* Divisor entre paneles */
+/* Divisor (oculto en modo cartel) */
 .divisor {
-  height: 6px;
-  background: linear-gradient(to right, #1a3a6b, #d4a017, #1a3a6b);
+  display: none;
 }
 
 /* Panel amarillo */
@@ -92,84 +108,74 @@ body {
   background: #f0c95c;
   color: #333;
   padding: 40px 30px 20px;
-  min-height: 50vh;
+  flex: 1;
+  min-width: 350px;
+  max-width: 550px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
 }
 
 /* Titulo con cajas de colores */
 .titulo-amarillo {
-  font-size: 2.6rem;
-  font-weight: 800;
-  margin-bottom: 20px;
+  font-size: 2.4rem;
+  font-weight: 900;
+  margin-bottom: 30px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
+  animation: floteSuave 4s ease-in-out infinite;
 }
 
-/* Linea del titulo */
+/* Lineas del titulo */
 .titulo-linea {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 15px;
 }
 
-/* Signo ¡ rojo */
-.titulo-amarillo .t-signo {
-  color: #e63946;
-  font-size: 2.9rem;
+/* Signos de exclamacion en rosado */
+.t-signo {
+  color: #e43e9e;
+  font-size: 3.5rem;
+  font-weight: 900;
+  text-shadow: 2px 2px 0px rgba(0,0,0,0.05);
 }
 
-/* "LA SEDE" - caja azul con rebote */
-.titulo-amarillo .t1 {
+/* Cajas de color inclinadas */
+.caja-titulo {
+  padding: 8px 25px;
   color: #fff;
-  background: #1a3a6b;
-  padding: 4px 14px;
-  border-radius: 6px;
-  animation: rebotarLetra 2s ease-in-out infinite;
+  transform: skewX(-12deg);
+  border-radius: 4px;
+  display: inline-block;
 }
 
-/* "TE" - caja roja con rebote */
-.titulo-amarillo .t2 {
-  color: #fff;
-  background: #e63946;
-  padding: 4px 14px;
-  border-radius: 6px;
-  animation: rebotarLetra 2s ease-in-out 0.3s infinite;
+/* Texto dentro de la caja (des-inclinado para leerse bien) */
+.caja-titulo span {
+  display: inline-block;
+  transform: skewX(12deg);
 }
 
-/* "ACOMPAÑA" - caja verde con rebote */
-.titulo-amarillo .t3 {
-  color: #fff;
-  background: #2a9d8f;
-  padding: 4px 14px;
-  border-radius: 6px;
-  animation: rebotarLetra 2s ease-in-out 0.6s infinite;
+.caja-titulo.teal {
+  background: #00abb3;
 }
 
-/* "!" - caja naranja con rebote */
-.titulo-amarillo .t-excl {
-  color: #fff;
-  background: #f4a261;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 2.9rem;
-  animation: rebotarLetra 2s ease-in-out 0.9s infinite;
+.caja-titulo.purple {
+  background: #6d459d;
 }
 
-/* Animacion de rebote */
-@keyframes rebotarLetra {
+/* Animacion de flotacion */
+@keyframes floteSuave {
   0%, 100% {
-    transform: translateY(0);
-  }
-  25% {
-    transform: translateY(-8px);
+    transform: translateY(0) rotate(0deg);
   }
   50% {
-    transform: translateY(0);
+    transform: translateY(-8px) rotate(1deg);
   }
 }
 
